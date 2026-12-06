@@ -1,17 +1,9 @@
 # Allow-list: ignore everything, then un-ignore only what is published.
 # The account data (data/, data_private/) is never published: its ids are hashed usernames.
+# No .md files are published (owner's choice, Dec 6, 2026); they stay on the PC.
 /*
 !/.gitignore
-!/README.md
-!/01_Proposal.md
-!/02_ModelDesign.md
-!/03_ExperimentPlan.md
-!/04_Report_draft.md
-!/05_Slides_and_Script.md
-!/06_Contribution.md
-!/08_Code_From_Slides.md
 !/11_Findings.html
-!/results_notes.md
 !/Catching_Bots_CMPT336.pptx
 !/matlab/
 matlab/*.bak*
