@@ -25,7 +25,7 @@
 %below, so at week 0 the two detectors are identical)
 %this step uses real accounts and the logistic regression (fitglm and predict,
 %chapter 5 part 2 slides 32-33)
-%main runs this after exp3
+%main runs this after exp2
 %
 %load and prepare the data again, and the thresholds exp1 saved
 here = fileparts(mfilename('fullpath'));

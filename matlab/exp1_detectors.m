@@ -179,8 +179,8 @@ saveas(gcf, fullfile(outDir, 'exp1_confusion.png'));
 botScores = pLR(D.yte == 1);
 humanScores = pLR(D.yte == 0);
 thr = struct('t1', prctile(oofLR(D.ytr == 0), 99), 't5', t5);
-%also saved for exp3: the out-of-fold training scores (each training account scored by a model that never
-%saw it) and the training labels, so exp3 can choose thresholds without touching the test set
+%also saved: the out-of-fold training scores (each training account scored by a model that never
+%saw it) and the training labels (exp3 used these to choose thresholds; exp3 was cut on Dec 7, 2026)
 ytr = D.ytr;
 save(fullfile(outDir, 'detectorScores.mat'), 'botScores', 'humanScores', 'thr', 'mdl', 'oofLR', 'ytr');
 fprintf('saved %d bot and %d human test scores for the later experiments\n', numel(botScores), numel(humanScores));

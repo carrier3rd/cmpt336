@@ -11,9 +11,11 @@
 %runs every other script one after another, the same way every time
 %order: exp1 builds the bot detector from real Reddit accounts, vv_checks tests
 %the measuring tools and the detector against answers known in advance, then
-%exp2 to exp5 are the experiments: class imbalance (how rare bots are), where to
-%put the threshold (false alarms against missed bots), bots that change over
-%time, and a forward test on accounts judged later (skipped if its file is missing)
+%then the two experiments: exp2, class imbalance (how rare bots are), and exp4,
+%bots that change over time
+%(Dec 7, 2026: cut down to keep the project focused. exp3, threshold policies, and
+%exp5, a forward test that was always skipped, were removed; the steps that stay
+%are unchanged and set their own seeds, so their numbers are the same)
 %main itself computes nothing. it prints a banner before each step and how many
 %seconds the step took
 %(Dec 3, 2026: the project is now intrusion-detection style, idea 24 of the
@@ -33,7 +35,7 @@ clear; clc; close all;
 %these off itself around its loop)
 warning('off', 'stats:LinearModel:RankDefDesignMat');
 %the list of steps, in the order they must run. each name is a script file
-steps = {'exp1_detectors', 'vv_checks', 'exp2_imbalance', 'exp3_thresholds', 'exp4_drift', 'exp5_forward'};
+steps = {'exp1_detectors', 'vv_checks', 'exp2_imbalance', 'exp4_drift'};
 %go through the list and run each step (numel = how many items are in the list)
 for k = 1:numel(steps)
     runStep(steps{k});

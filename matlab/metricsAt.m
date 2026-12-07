@@ -12,7 +12,7 @@ function m = metricsAt(scores, y, t)
 %   FP false positive = an ordinary user that was flagged (a false alarm)
 %   FN false negative = a bot that was not flagged (missed)
 %   TN true negative  = an ordinary user left alone (correct)
-%then turns the four counts into rates. exp1, vv_checks, exp2, exp4 and exp5 call it, at many
+%then turns the four counts into rates. exp1, vv_checks, exp2 and exp4 call it, at many
 %thresholds. example from exp1 at the 5% threshold: 109 bots caught, 81 missed,
 %47 humans flagged, 431 humans passed
 
