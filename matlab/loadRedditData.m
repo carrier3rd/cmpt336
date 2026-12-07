@@ -9,9 +9,10 @@ function D = loadRedditData(csvFile)
 %
 %this is the data-prep pipeline from chapter 5 part 1 (slide 27): fill the gaps
 %with the training medians, then standardize with the training mean and std.
-%the one change is the split: the data already comes split (the accounts were
-%divided into training and test by when they were banned, so the test bots are
-%later bans than the training bots), so cvpartition is not needed here
+%the one change is the split: the data already comes split (training = bots
+%studied in earlier rounds of the research, test = fresh bans never examined,
+%ordinary accounts divided at random), so cvpartition is not needed here
+%(comment corrected Dec 7, 2026: it used to say the split was by ban date)
 %
 % IN PLAIN WORDS
 %this file reads the spreadsheet of real Reddit accounts and gets it ready for
