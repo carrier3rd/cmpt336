@@ -9,3 +9,7 @@
 matlab/*.bak*
 !/results/
 results/detectorScores.mat
+!/Catching_Bots_Report.pdf
+!/Catching_Bots_Report.docx
+!/Contribution_Statement.pdf
+!/Contribution_Statement.docx
