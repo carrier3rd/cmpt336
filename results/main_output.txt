@@ -36,19 +36,3 @@ all checks: PASS
 
 largest gap between simulated precision and Bayes' rule: 0.0025
 (exp2_imbalance took 1.1 s)
-
-==================== exp4_drift ====================
-    <strong>week</strong>    <strong>recallStatic</strong>    <strong>recallStatic_ci95</strong>    <strong>recallRetrained</strong>    <strong>recallRetrained_ci95</strong>    <strong>farStatic</strong>    <strong>farRetrained</strong>    <strong>aucStatic</strong>    <strong>aucRetrained</strong>
-    <strong>____</strong>    <strong>____________</strong>    <strong>_________________</strong>    <strong>_______________</strong>    <strong>____________________</strong>    <strong>_________</strong>    <strong>____________</strong>    <strong>_________</strong>    <strong>____________</strong>
-
-     0        0.57368           4.374e-17            0.57368             4.374e-17          0.098326       0.098326       0.85204       0.85204   
-     1        0.54111           0.0016307            0.54111             0.0016307          0.098326       0.098326       0.84078       0.84078   
-     2        0.49437           0.0022632            0.51121              0.002555          0.098326        0.10023       0.82692       0.83158   
-     3        0.42105           0.0036626            0.46063             0.0032339          0.098326        0.10391       0.80938       0.82227   
-     4        0.33995           0.0043498            0.39026             0.0043007          0.098326        0.10362        0.7869       0.80915   
-     5        0.27589           0.0046045            0.32053             0.0045982          0.098326        0.10113       0.75725       0.79206   
-     6        0.22768           0.0049039            0.26763             0.0050332          0.098326        0.10023       0.71707       0.76772   
-     7        0.19274           0.0046222            0.22784              0.005147          0.098326        0.10002       0.67331       0.73683   
-     8        0.17016           0.0043694            0.19611             0.0048332          0.098326       0.099038       0.64029       0.71327   
-
-(exp4_drift took 111.6 s)

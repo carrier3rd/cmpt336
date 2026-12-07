@@ -22,7 +22,7 @@ function D = loadRedditData(csvFile)
 %"training" accounts are the ones the detector learns from; "test" accounts are
 %kept aside to check it honestly (2,336 training with 114 bots, 668 test with 190)
 %it fills in blanks and puts every feature on the same scale, then hands the
-%result back to exp1 and exp4
+%result back to exp1
 
 %read the CSV file into a table (one row per account, one column per field)
 T = readtable(csvFile, 'TextType', 'string');

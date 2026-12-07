@@ -8,7 +8,7 @@ function p = findDataFile(here)
 % IN PLAIN WORDS
 %a small helper that answers one question: "where is the data file on this
 %computer?" so the project runs no matter which folder it was unzipped into
-%exp1 and exp4 call it, then hand the path it returns to loadRedditData
+%exp1 calls it, then hand the path it returns to loadRedditData
 %it does no maths at all; it only checks a few likely places in order and
 %stops at the first one where the file exists
 %

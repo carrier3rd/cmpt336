@@ -3,7 +3,6 @@
 # No .md files are published (owner's choice, Dec 6, 2026); they stay on the PC.
 /*
 !/.gitignore
-!/11_Findings.html
 !/Catching_Bots_CMPT336.pptx
 !/matlab/
 matlab/*.bak*

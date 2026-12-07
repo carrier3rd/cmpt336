@@ -11,7 +11,7 @@ function A = aucScore(scores, y)
 %ordinary account at random: AUC is how often the bot gets the higher score
 %1.0 = perfect ordering, 0.5 = no better than a coin flip
 %the logistic regression in exp1 gets 0.852: in about 85 of 100 such pairs the
-%bot scores higher. exp1, vv_checks and exp4 call this file
+%bot scores higher. exp1 and vv_checks call this file
 %there is no AUC code on the course slides (only the idea), so this is new code
 %how the formula works: sort all accounts by score and number them 1, 2, 3 ...
 %(the "rank"). if bots tend to score high, their ranks add up to a big number;
