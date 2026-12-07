@@ -1,18 +1,5 @@
-
 ==================== exp1_detectors ====================
 training: 2336 accounts (114 bots), test: 668 accounts (190 bots)
-[Warning: Iteration limit reached.] 
-[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('glmfit', '/MATLAB/toolbox/stats/stats/glmfit.m', 323)" style="font-weight:bold">glmfit</a> (<a href="matlab: opentoline('/MATLAB/toolbox/stats/stats/glmfit.m',323,0)">line 323</a>)
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('GeneralizedLinearModel/fitter', '/MATLAB/toolbox/stats/classreg/GeneralizedLinearModel.m', 285)" style="font-weight:bold">GeneralizedLinearModel/fitter</a> (<a href="matlab: opentoline('/MATLAB/toolbox/stats/classreg/GeneralizedLinearModel.m',285,0)">line 285</a>)
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('classreg.regr/FitObject/doFit', '/MATLAB/toolbox/stats/classreg/+classreg/+regr/FitObject.m', 94)" style="font-weight:bold">classreg.regr/FitObject/doFit</a> (<a href="matlab: opentoline('/MATLAB/toolbox/stats/classreg/+classreg/+regr/FitObject.m',94,0)">line 94</a>)
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('GeneralizedLinearModel.fit', '/MATLAB/toolbox/stats/classreg/GeneralizedLinearModel.m', 577)" style="font-weight:bold">GeneralizedLinearModel.fit</a> (<a href="matlab: opentoline('/MATLAB/toolbox/stats/classreg/GeneralizedLinearModel.m',577,0)">line 577</a>)
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('fitglm', '/MATLAB/toolbox/stats/classreg/fitglm.m', 10)" style="font-weight:bold">fitglm</a> (<a href="matlab: opentoline('/MATLAB/toolbox/stats/classreg/fitglm.m',10,0)">line 10</a>)
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('exp1_detectors', '/MATLAB Drive/cmpt336_run/matlab/exp1_detectors.m', 51)" style="font-weight:bold">exp1_detectors</a> (<a href="matlab: opentoline('/MATLAB Drive/cmpt336_run/matlab/exp1_detectors.m',51,0)">line 51</a>)
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', '/MATLAB/toolbox/matlab/lang/run.m', 100)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('/MATLAB/toolbox/matlab/lang/run.m',100,0)">line 100</a>)
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main>runIsolated', '/MATLAB Drive/cmpt336_run/matlab/main.m', 56)" style="font-weight:bold">main>runIsolated</a> (<a href="matlab: opentoline('/MATLAB Drive/cmpt336_run/matlab/main.m',56,0)">line 56</a>)
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main>runStep', '/MATLAB Drive/cmpt336_run/matlab/main.m', 47)" style="font-weight:bold">main>runStep</a> (<a href="matlab: opentoline('/MATLAB Drive/cmpt336_run/matlab/main.m',47,0)">line 47</a>)
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main', '/MATLAB Drive/cmpt336_run/matlab/main.m', 39)" style="font-weight:bold">main</a> (<a href="matlab: opentoline('/MATLAB Drive/cmpt336_run/matlab/main.m',39,0)">line 39</a>)
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run_and_save', '/MATLAB Drive/cmpt336_run/matlab/run_and_save.m', 10)" style="font-weight:bold">run_and_save</a> (<a href="matlab: opentoline('/MATLAB Drive/cmpt336_run/matlab/run_and_save.m',10,0)">line 10</a>)] 
                              <strong>AUC</strong>      <strong>recall_at1</strong>     <strong>FAR_at1</strong>     <strong>precision_at1</strong>    <strong>recall_at5</strong>    <strong>FAR_at5</strong>     <strong>precision_at5</strong>
                            <strong>_______</strong>    <strong>__________</strong>    <strong>_________</strong>    <strong>_____________</strong>    <strong>__________</strong>    <strong>________</strong>    <strong>_____________</strong>
 
@@ -22,18 +9,15 @@ In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run_and_
 
 logistic regression: AUC 0.852 (95% CI 0.819-0.882), recall at the 5% target 0.574 (95% CI 0.500-0.642)
 saved 190 bot and 478 human test scores for the later experiments
-(exp1_detectors took 13.5 s)
+(exp1_detectors took 4.1 s)
 
 ==================== vv_checks ====================
 V1 metricsAt on a hand-counted example: TP 3 FP 2 FN 1 TN 2 -> PASS
 V2 AUC: brute force 0.852037, aucScore 0.852037 -> PASS
-V3 threshold 0: recall 1.00, false alarms 1.00; threshold 1.1: recall 0.00, false alarms 0.00 -> PASS
-V4 share of training humans above t5: 0.0500 (target 0.05) -> PASS
 V5 synthetic data: AUC 0.7597, 95% CI [0.7582, 0.7611], theory 0.7602 -> PASS
-V6 bootstrap mean recall 0.5748 vs real 0.5737 -> PASS
 
 all checks: PASS
-(vv_checks took 1.3 s)
+(vv_checks took 0.8 s)
 
 ==================== exp2_imbalance ====================
     <strong>botSharePct</strong>    <strong>precision</strong>    <strong>precision_ci95</strong>    <strong>precisionBayes</strong>    <strong>recall</strong>     <strong>falseAlarmRate</strong>       <strong>F1</strong>       <strong>accuracy</strong>    <strong>accuracyAllHuman</strong>
@@ -51,21 +35,7 @@ all checks: PASS
          28         0.69603        0.0022685          0.69409       0.57476       0.097778        0.62926    0.81053           0.72      
 
 largest gap between simulated precision and Bayes' rule: 0.0025
-(exp2_imbalance took 4.3 s)
-
-==================== exp3_thresholds ====================
-     <strong>policy</strong>     <strong>threshold</strong>    <strong>missedBotsPer1000</strong>    <strong>missed_ci95</strong>    <strong>falseAlarmsPer1000</strong>    <strong>falseAlarms_ci95</strong>    <strong>cost_k1</strong>    <strong>cost_k5</strong>    <strong>cost_k10</strong>    <strong>cost_k20</strong>
-    <strong>________</strong>    <strong>_________</strong>    <strong>_________________</strong>    <strong>___________</strong>    <strong>__________________</strong>    <strong>________________</strong>    <strong>_______</strong>    <strong>_______</strong>    <strong>________</strong>    <strong>________</strong>
-
-    "FA 1%"      0.49179          35.426            0.28916             18.03              0.37495         53.456     195.16      372.29      726.55 
-    "FA 5%"      0.14065          21.148            0.30407            93.678              0.84551         114.83     199.42      305.16      516.64 
-    "FA 10%"    0.075179          15.496            0.29151            159.04               1.0463         174.54     236.52         314      468.96 
-    "k=1"          0.682          44.228            0.20024             7.982              0.24438          52.21     229.12      450.26      892.54 
-    "k=5"          0.145          21.148            0.30407            91.804              0.84041         112.95     197.54      303.28      514.76 
-    "k=10"         0.083           17.03            0.30131            141.33              0.99205         158.36     226.48      311.63      481.93 
-    "k=20"          0.05          11.342            0.25798            206.61                1.131         217.95     263.32      320.03      433.45 
-
-(exp3_thresholds took 2.4 s)
+(exp2_imbalance took 1.1 s)
 
 ==================== exp4_drift ====================
     <strong>week</strong>    <strong>recallStatic</strong>    <strong>recallStatic_ci95</strong>    <strong>recallRetrained</strong>    <strong>recallRetrained_ci95</strong>    <strong>farStatic</strong>    <strong>farRetrained</strong>    <strong>aucStatic</strong>    <strong>aucRetrained</strong>
@@ -81,8 +51,4 @@ largest gap between simulated precision and Bayes' rule: 0.0025
      7        0.19274           0.0046222            0.22784              0.005147          0.098326        0.10002       0.67331       0.73683   
      8        0.17016           0.0043694            0.19611             0.0048332          0.098326       0.099038       0.64029       0.71327   
 
-(exp4_drift took 157.6 s)
-
-==================== exp5_forward ====================
-exp5 skipped: /MATLAB Drive/cmpt336_run/matlab/../data/pending_verdicts.csv not found (it is added once the November verdicts are in)
-(exp5_forward took 0.0 s)
+(exp4_drift took 111.6 s)
