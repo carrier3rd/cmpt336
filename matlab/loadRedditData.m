@@ -1,28 +1,27 @@
-% loadRedditData: reads the account table and prepares it (Ch 5 Part 1, slide 27)
-% returns D, a struct with the training and test features and labels
+% loads and prepares the account data (Ch 5 P1, slide 27)
 function D = loadRedditData(csvFile)
-T = readtable(csvFile, 'TextType', 'string');   % T = the account table, one row per account
-names = T.Properties.VariableNames(5:end);   % names = the 34 feature names (columns 1-4 are id, split, label, aged)
-X = T{:, names};   % X = the feature values (accounts down, features across)
-y = T.label;   % y = the labels (1 = bot, 0 = ordinary, -1 = pending)
-tr = T.split == "train";   % tr = which rows are training accounts
-te = T.split == "test";   % te = which rows are test accounts
-pe = T.split == "pending";   % pe = which rows are pending accounts
-Xtr = X(tr, :); Xte = X(te, :); Xpe = X(pe, :);   % Xtr, Xte, Xpe = the features of each group
-med = median(Xtr, 'omitnan');   % med = each feature's median in the TRAINING set
-Xtr = fillmissing(Xtr, 'constant', med);   % fill blanks with the training medians
+T = readtable(csvFile, 'TextType', 'string');
+names = T.Properties.VariableNames(5:end);   % 34 feature names
+X = T{:, names};   % features
+y = T.label;   % labels, 1 = bot
+tr = T.split == "train";   % training rows
+te = T.split == "test";   % test rows
+pe = T.split == "pending";   % pending rows
+Xtr = X(tr, :); Xte = X(te, :); Xpe = X(pe, :);
+med = median(Xtr, 'omitnan');   % training medians
+Xtr = fillmissing(Xtr, 'constant', med);
 Xte = fillmissing(Xte, 'constant', med);
 Xpe = fillmissing(Xpe, 'constant', med);
-mu = mean(Xtr); sd = std(Xtr);   % mu, sd = each feature's training mean and standard deviation
-sd(sd == 0) = 1;   % avoid dividing by zero for a feature that never varies
-D.Xtr_s = (Xtr - mu) ./ sd;   % Xtr_s = standardized training features
-D.Xte_s = (Xte - mu) ./ sd;   % Xte_s = test features, standardized with the training mean and sd
-D.Xpend_s = (Xpe - mu) ./ sd;   % Xpend_s = pending features, standardized the same way
-D.ytr = y(tr);   % ytr = training labels
-D.yte = y(te);   % yte = test labels
+mu = mean(Xtr); sd = std(Xtr);   % training mean and std
+sd(sd == 0) = 1;
+D.Xtr_s = (Xtr - mu) ./ sd;   % standardized
+D.Xte_s = (Xte - mu) ./ sd;
+D.Xpend_s = (Xpe - mu) ./ sd;
+D.ytr = y(tr);
+D.yte = y(te);
 D.names = names;
 D.mu = mu; D.sd = sd;
-D.ageCol = find(strcmp(names, 'true_age'));   % ageCol = which column holds the account age
-D.trueAgeTr = Xtr(:, D.ageCol);   % trueAgeTr = raw training ages in days (for the age rule)
-D.trueAgeTe = Xte(:, D.ageCol);   % trueAgeTe = raw test ages in days
+D.ageCol = find(strcmp(names, 'true_age'));   % account age column
+D.trueAgeTr = Xtr(:, D.ageCol);
+D.trueAgeTe = Xte(:, D.ageCol);
 end

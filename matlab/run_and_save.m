@@ -1,10 +1,10 @@
-% run_and_save: runs main and saves everything it prints to results/main_output.txt
-here = fileparts(mfilename('fullpath'));   % here = the folder this file is in
-outDir = fullfile(here, '..', 'results');   % outDir = the results folder
+% runs main and saves the printed output
+here = fileparts(mfilename('fullpath'));
+outDir = fullfile(here, '..', 'results');
 if ~exist(outDir, 'dir'), mkdir(outDir); end
-logFile = fullfile(outDir, 'main_output.txt');   % logFile = where the printed output is saved
+logFile = fullfile(outDir, 'main_output.txt');   % output file
 if isfile(logFile), delete(logFile); end
-diary(logFile);   % diary = record everything printed from here on
+diary(logFile);   % start recording
 main
-diary off   % stop recording
+diary off
 fprintf('\nsaved: results/main_output.txt and the figures in the results folder\n');
